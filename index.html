@@ -1099,5 +1099,11 @@ buildLegend();
 showIntro();
 refresh();
 </script>
+<script>
+// GitHub copy: photos stored as base64 text (connector is UTF-8 only); decode on load.
+(function(){const cache={};async function fix(img){const src=img.getAttribute('src');if(!src||!src.startsWith('assets/')||src.startsWith('data:'))return;if(cache[src]){img.src=cache[src];return;}try{const r=await fetch(src+'.b64.txt');if(!r.ok)return;const b=(await r.text()).trim();const mime=src.endsWith('.png')?'image/png':'image/jpeg';cache[src]='data:'+mime+';base64,'+b;img.src=cache[src];}catch(e){}}
+function scan(){document.querySelectorAll('img').forEach(fix);}
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});scan();})();
+</script>
 </body>
 </html>
